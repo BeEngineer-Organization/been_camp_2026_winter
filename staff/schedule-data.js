@@ -112,7 +112,7 @@ window.STAFF_SCHEDULE_DAYS = [
       },
       {
         time: '18:00～20:00',
-        location: '外・ピラミッド<br>TAKIBI1～4，6',
+        location: 'あぐらチェア',
         activity: 'BBQ',
         note: 'コミュニケーションを楽しもう',
       },
