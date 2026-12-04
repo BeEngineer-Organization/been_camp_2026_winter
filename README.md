@@ -27,12 +27,11 @@ assets/
 └── guide/              # 集合場所の写真・LINE QR
 staff/                  # スタッフ専用ページ（パスワード認証）
 ├── schedule.html       # 詳細スケジュール（データは schedule-data.js）
-├── tokyo-arrival.html  # 東京・横浜チーム 行き帰り（データは tokyo-travel-data.js）
 ├── items.html          # スタッフ持ち物チェック
 ├── mtg-day1〜3.html    # 始礼・終礼
 ├── staff-layout.js     # スタッフページ共通のヘッダー・メニュー・フッター（メニュー項目はここで編集）
 ├── staff.css           # スタッフページにしかない部品のスタイル
-├── staff.js            # スタッフページにしかない動き（MTGの開閉・タブ・ログアウト）
+├── staff.js            # スタッフページにしかない動き（MTGの開閉・ログアウト）
 └── auth.js             # パスワード認証
 ```
 

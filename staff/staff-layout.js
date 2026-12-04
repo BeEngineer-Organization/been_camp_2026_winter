@@ -16,7 +16,6 @@
 
   const STAFF_PAGES = [
     { file: 'schedule.html', label: '詳細スケジュール' },
-    { file: 'tokyo-arrival.html', label: '東京・横浜チーム' },
     { file: 'items.html', label: 'スタッフ持ち物' },
   ];
 

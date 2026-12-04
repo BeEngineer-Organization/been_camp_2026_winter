@@ -26,13 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initToTop();
 });
 
-/* ============================================
-   表示スイッチ（true = 表示 / false = 非表示）
-   ============================================ */
-// アクセス「京都駅からお越しの方」タブ（東京・横浜チーム向け）
-//   関東チームが参加 → true / 不参加 → false
-const SHOW_ACCESS_FROM_KYOTO = false;
-
 const CAMP_START = new Date(2026, 11, 26); // 合宿初日 12/26（月は 0 始まり）
 const CAMP_END = new Date(2026, 11, 28); // 最終日 12/28
 
@@ -441,16 +434,11 @@ function initFacilityTabs() {
   document.querySelectorAll('[data-floor-tabs]').forEach((tablist) => setupTablist(tablist));
 }
 
-/* アクセス：お車 / 電車・バス / 京都駅から */
+/* アクセス：お車 / 電車・バス */
 function initAccessTabs() {
   const tablist = document.querySelector('[data-access-tabs]');
   if (!tablist) return;
 
-  // スイッチが false のときは「京都駅から」のタブと中身を取り除く
-  if (!SHOW_ACCESS_FROM_KYOTO) {
-    tablist.querySelector('[data-access-tab="kyoto"]')?.remove();
-    document.getElementById('access-kyoto')?.remove();
-  }
   setupTablist(tablist);
 }
 

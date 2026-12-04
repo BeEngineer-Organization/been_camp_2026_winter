@@ -2491,16 +2491,6 @@ body.teacher-modal-open {
     font-size: 15px;
 }
 
-.access__target {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 2px 14px;
-    background: var(--navy);
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 800;
-}
-
 .route {
     display: grid;
     gap: 18px;

@@ -2,20 +2,12 @@
 // スタッフページ専用スクリプト
 // 共通の動き（メニュー・雪・スケジュールのタブ・持ち物チェック・TOPへ戻る）は ../script.js を使う。
 // ここではスタッフページにしかない動きだけを扱う。
-// ※ ../script.js より後に読み込むこと（setupTablist を使うため）
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  initStaffTabs();
   initMtgAccordion();
   initStaffLogout();
 });
-
-/* 汎用タブ（東京・横浜チームの 行き / 帰り など）：[data-staff-tabs] を付けた tablist */
-function initStaffTabs() {
-  if (typeof setupTablist !== 'function') return;
-  document.querySelectorAll('[data-staff-tabs]').forEach((tablist) => setupTablist(tablist));
-}
 
 /* ============================================
    MTG ページ：始礼・終礼の開閉
