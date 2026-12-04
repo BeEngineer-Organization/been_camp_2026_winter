@@ -3,99 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>東京・横浜チーム 行き帰りスケジュール｜スタッフ専用 | BeEngineer × LOGOS LAND</title>
     <link rel="icon" type="image/svg+xml" href="../assets/fav/favicon.svg">
-    <title>東京・横浜チーム 行き帰りスケジュール | BeEngineer Programming Camp</title>
-    <link rel="stylesheet" href="legacy-base.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="staff.css">
 </head>
-<body>
-    <!-- パスワード入力画面 -->
-    <div class="password-overlay" id="passwordOverlay">
-        <div class="password-box">
-            <h2>🔒 スタッフ専用ページ</h2>
-            <p>パスワードを入力してください</p>
-            <input 
-                type="password" 
-                id="passwordInput" 
-                class="password-input" 
-                placeholder="パスワード"
-                autocomplete="off"
-            >
-            <button id="passwordBtn" class="password-btn">ログイン</button>
-            <p id="passwordError" class="password-error"></p>
+<body id="top" class="staff">
+    <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
+
+    <!-- パスワード入力画面（auth.js） -->
+    <div class="login" id="passwordOverlay">
+        <div class="login__box pixel-card">
+            <p class="login__logos"><img src="../assets/img/logo-beengineer-white.svg" alt="BeEngineer" width="198" height="79"><span aria-hidden="true">×</span><img src="../assets/img/logo-logosland-white.svg" alt="LOGOS LAND" width="105" height="168"></p>
+            <p class="login__en pixel-font">STAFF ONLY</p>
+            <p class="login__title">スタッフ専用ページ</p>
+            <p class="login__text">パスワードを入力してください</p>
+            <input type="password" class="login__input" id="passwordInput" placeholder="パスワード" autocomplete="current-password" aria-label="パスワード">
+            <button type="button" class="btn login__btn" id="passwordBtn">ログイン</button>
+            <p class="login__error" id="passwordError" role="alert">パスワードが正しくありません</p>
         </div>
     </div>
 
     <!-- メインコンテンツ（パスワード認証後に表示） -->
     <div class="content-hidden" id="mainContent">
-        <!-- ハンバーガー / サイドバー / オーバーレイ（共通コンポーネント / assets/sidebar.js が描画） -->
-        <div id="site-sidebar" data-variant="staff"></div>
+        <a class="skip-link" href="#main">本文へスキップ</a>
+        <div id="site-header"></div>
 
-        <!-- メインコンテンツ -->
-        <main class="main-content">
-            <!-- ヘッダー -->
-            <section id="hero" class="hero">
-                <div class="hero-content">
-                    <div class="hero-panel">
-                        <span class="staff-badge">🔒 スタッフ専用</span>
-                        <h1 class="hero-title">東京・横浜チーム<br>行き帰りスケジュール</h1>
-                        <p class="hero-subtitle">BeEngineer Programming Camp<br>飯田橋校・横浜校（合宿参加者向け）</p>
-                        <div class="hero-date">12/26<small>(土)</small> 行き ／ 12/28<small>(月)</small> 帰り</div>
-                        <div class="hero-location">📍 ロゴスランド京都（京都府城陽市）</div>
-                    </div>
+        <main id="main" class="staff-main">
+            <section class="staff-hero">
+                <div class="staff-hero__clouds" aria-hidden="true">
+                    <img src="../assets/img/cloud-left.svg" alt="" width="2172" height="724">
+                    <img src="../assets/img/cloud-right.svg" alt="" width="795" height="379">
+                </div>
+                <div class="container staff-hero__inner">
+                    <p class="fv__badge"><span class="pixel-font">STAFF ONLY</span>運営スタッフ用</p>
+                    <h1 class="staff-hero__title">東京・横浜チーム<br>行き帰りスケジュール</h1>
+                    <p class="fv__title-sub">飯田橋校・横浜校</p>
+                    <ul class="staff-hero__info">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg>12/26(土) 行き ／ 12/28(月) 帰り</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 2.2a5.3 5.3 0 0 1 5.3 5.3c0 3.3-3.6 7.6-5.3 9.4-1.7-1.8-5.3-6.1-5.3-9.4A5.3 5.3 0 0 1 12 4.2zm0 2.3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>ロゴスランド京都（京都府城陽市）</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- 東京・横浜チーム 行き帰りスケジュール -->
-            <section id="tokyo-schedule" class="section">
+            <section class="section" id="travel" aria-labelledby="travel-title">
                 <div class="container">
-                    <h2 class="section-title">行き帰りタイムスケジュール</h2>
-                    <p class="section-desc">
-                        合宿参加者（飯田橋校・横浜校）の移動詳細と、保護者へのお願い事項です。
-                    </p>
+                    <div class="section-head">
+                        <p class="section-head__en">TRAVEL</p>
+                        <h2 class="section-title" id="travel-title">行き帰りタイムスケジュール</h2>
+                    </div>
+                    <p class="section-lead">合宿参加者（飯田橋校・横浜校）の移動の詳細です。</p>
 
-                    <div class="arrival-tabs">
-                        <button class="arrival-tab-btn active" data-arrival-tab="outbound">
-                            <span class="arrival-time">12/26(土)</span>
-                            <span class="arrival-label">行き（のぞみ353号）</span>
+                    <div class="tabs" role="tablist" aria-label="行き・帰りの切り替え" data-staff-tabs>
+                        <button type="button" class="tab" role="tab" id="tab-outbound" aria-controls="outbound" aria-selected="true">
+                            <span class="tab__day">行き</span><span class="tab__date">12/26(土) のぞみ353号</span>
                         </button>
-                        <button class="arrival-tab-btn" data-arrival-tab="return">
-                            <span class="arrival-time">12/28(月)</span>
-                            <span class="arrival-label">帰り（のぞみ440号）</span>
+                        <button type="button" class="tab" role="tab" id="tab-return" aria-controls="return" aria-selected="false" tabindex="-1">
+                            <span class="tab__day">帰り</span><span class="tab__date">12/28(月) のぞみ440号</span>
                         </button>
                     </div>
 
-                    <div class="arrival-content active" id="outbound">
-                        <div data-travel-schedule="outbound"></div>
+                    <div class="travel pixel-card">
+                        <div id="outbound" role="tabpanel" aria-labelledby="tab-outbound" data-travel-schedule="outbound"></div>
+                        <div id="return" role="tabpanel" aria-labelledby="tab-return" data-travel-schedule="return" hidden></div>
                     </div>
 
-                    <div class="arrival-content" id="return">
-                        <div data-travel-schedule="return"></div>
-                    </div>
-
-                    <div class="travel-staff-notes">
-                        <h3>📋 スタッフ向けメモ</h3>
-                        <ul>
-                            <li><strong>行き：</strong>東京駅 18番線・6号車で合流 → 新横浜で乗車確認 → 13:15 プラムイン城陽着</li>
-                            <li><strong>帰り：</strong>13:00 現地昼食（各自負担）→ 14:29 バス発 → 16:06 京都発 → 18:02 新横浜 / 18:21 東京で解散</li>
-                            <li><strong>連絡：</strong>新幹線乗車前・下車前に参加者へ声かけ。座席番号・LINE登録の確認を</li>
-                            <li><strong>ICカード：</strong>JR在来線・バス利用のため、1000円以上チャージを事前案内</li>
-                        </ul>
+                    <div class="staff-cards">
+                        <div class="staff-card staff-card--wide pixel-card">
+                            <h3 class="card-heading">スタッフ向けメモ</h3>
+                            <ul class="staff-list">
+                                <li><strong>行き：</strong>東京駅 18番線・6号車で合流 → 新横浜で乗車確認 → 13:15 プラムイン城陽着</li>
+                                <li><strong>帰り：</strong>13:00 現地昼食（各自負担）→ 14:29 バス発 → 16:06 京都発 → 18:02 新横浜 / 18:21 東京で解散</li>
+                                <li><strong>連絡：</strong>新幹線乗車前・下車前に参加者へ声かけ。座席番号・LINE登録の確認を</li>
+                                <li><strong>ICカード：</strong>JR在来線・バス利用のため、1000円以上チャージを事前案内</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </section>
         </main>
 
-        <!-- フッター（共通コンポーネント / assets/footer.js が描画） -->
         <div id="site-footer"></div>
+        <a href="#top" class="to-top" data-to-top aria-label="ページの先頭へ戻る" hidden><span aria-hidden="true">▲</span><span class="pixel-font">TOP</span></a>
     </div>
 
-    <script src="../assets/sidebar.js"></script>
+    <script src="staff-layout.js"></script>
     <script src="tokyo-travel-data.js"></script>
     <script src="tokyo-travel.js"></script>
-    <script src="legacy-script.js"></script>
+    <script src="../script.js"></script>
+    <script src="staff.js"></script>
     <script src="auth.js"></script>
-    <script src="../assets/footer.js"></script>
 </body>
 </html>
-

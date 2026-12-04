@@ -11,7 +11,7 @@
  * - メニュー項目は NAV_ITEMS を編集すれば全ページに反映される。
  * - 開閉などの動きは script.js の initMenu() が担当する。
  *
- * ※ スタッフページは従来どおり assets/sidebar.js / assets/footer.js を使う。
+ * ※ スタッフページのヘッダー・メニュー・フッターは staff/staff-layout.js が描画する。
  */
 (function () {
   const COPYRIGHT_YEAR = 2026;

@@ -3,171 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="../assets/fav/favicon.svg">
     <meta name="robots" content="noindex, nofollow">
-    <title>スタッフ専用 - 詳細スケジュール | BeEngineer Camp</title>
-    <link rel="stylesheet" href="legacy-base.css">
-    <link rel="stylesheet" href="styles.css">
+    <title>詳細スケジュール｜スタッフ専用 | BeEngineer × LOGOS LAND</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/fav/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="staff.css">
 </head>
-<body class="staff-page">
-    <!-- パスワード入力画面 -->
-    <div class="password-overlay" id="passwordOverlay">
-        <div class="password-box">
-            <h2>🔒 スタッフ専用ページ</h2>
-            <p>パスワードを入力してください</p>
-            <input 
-                type="password" 
-                class="password-input" 
-                id="passwordInput" 
-                placeholder="パスワード"
-                autocomplete="off"
-            >
-            <button class="password-btn" id="passwordBtn">ログイン</button>
-            <p class="password-error" id="passwordError">パスワードが正しくありません</p>
+<body id="top" class="staff">
+    <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
+
+    <!-- パスワード入力画面（auth.js） -->
+    <div class="login" id="passwordOverlay">
+        <div class="login__box pixel-card">
+            <p class="login__logos"><img src="../assets/img/logo-beengineer-white.svg" alt="BeEngineer" width="198" height="79"><span aria-hidden="true">×</span><img src="../assets/img/logo-logosland-white.svg" alt="LOGOS LAND" width="105" height="168"></p>
+            <p class="login__en pixel-font">STAFF ONLY</p>
+            <p class="login__title">スタッフ専用ページ</p>
+            <p class="login__text">パスワードを入力してください</p>
+            <input type="password" class="login__input" id="passwordInput" placeholder="パスワード" autocomplete="current-password" aria-label="パスワード">
+            <button type="button" class="btn login__btn" id="passwordBtn">ログイン</button>
+            <p class="login__error" id="passwordError" role="alert">パスワードが正しくありません</p>
         </div>
     </div>
 
     <!-- メインコンテンツ（パスワード認証後に表示） -->
     <div class="content-hidden" id="mainContent">
-        <!-- ハンバーガー / サイドバー / オーバーレイ（共通コンポーネント / assets/sidebar.js が描画） -->
-        <div id="site-sidebar" data-variant="staff"></div>
+        <a class="skip-link" href="#main">本文へスキップ</a>
+        <div id="site-header"></div>
 
-        <!-- メインコンテンツ -->
-        <main class="main-content">
-            <!-- ヘッダー -->
-            <section id="hero" class="hero">
-                <div class="hero-content">
-                    <div class="hero-panel">
-                        <span class="staff-badge">🔒 スタッフ専用</span>
-                        <h1 class="hero-title">詳細スケジュール</h1>
-                        <p class="hero-subtitle">BeEngineer Programming Camp<br>運営用タイムテーブル</p>
-                        <div class="hero-date">12/26<small>(土)</small> ー 12/28<small>(月)</small></div>
-                        <div class="hero-location">📍 ロゴスランド京都（京都府城陽市）</div>
-                    </div>
+        <main id="main" class="staff-main">
+            <section class="staff-hero">
+                <div class="staff-hero__clouds" aria-hidden="true">
+                    <img src="../assets/img/cloud-left.svg" alt="" width="2172" height="724">
+                    <img src="../assets/img/cloud-right.svg" alt="" width="795" height="379">
+                </div>
+                <div class="container staff-hero__inner">
+                    <p class="fv__badge"><span class="pixel-font">STAFF ONLY</span>運営スタッフ用</p>
+                    <h1 class="staff-hero__title">詳細スケジュール</h1>
+                    <p class="fv__title-sub">運営用タイムテーブル</p>
+                    <ul class="staff-hero__info">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg>12月26日(土)〜28日(月)</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 2.2a5.3 5.3 0 0 1 5.3 5.3c0 3.3-3.6 7.6-5.3 9.4-1.7-1.8-5.3-6.1-5.3-9.4A5.3 5.3 0 0 1 12 4.2zm0 2.3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>ロゴスランド京都（京都府城陽市）</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- 詳細スケジュール -->
-            <section id="schedule" class="section">
+            <section class="section" id="schedule" aria-labelledby="schedule-title">
                 <div class="container">
-                    <h2 class="section-title">詳細タイムテーブル</h2>
-                    <p class="section-desc">
-                        スタッフ向けの詳細スケジュールです。生徒向け（TOP）とは別データで管理しています。
-                    </p>
+                    <div class="section-head">
+                        <p class="section-head__en">TIMETABLE</p>
+                        <h2 class="section-title" id="schedule-title">詳細タイムテーブル</h2>
+                    </div>
+                    <p class="section-lead">スタッフ向けの詳細スケジュールです。<br class="br-pc">生徒向け（案内ページ）とは別のデータで管理しています。</p>
 
-                    <!-- タブメニュー -->
-                    <div class="schedule-tabs">
-                        <button class="tab-btn active" data-tab="day1">
-                            <span class="tab-emoji">📅</span> 1日目 - 12/26(土)
+                    <!-- 合宿期間中は当日のタブが自動で開く（../script.js の initScheduleTabs） -->
+                    <div class="tabs tabs--days" role="tablist" aria-label="日にちの切り替え" data-schedule-tabs>
+                        <button type="button" class="tab" role="tab" id="tab-staff-day1" aria-controls="staff-day1" aria-selected="true" data-tab="staff-day1">
+                            <span class="tab__day pixel-font">DAY 1</span><span class="tab__date">12/26(土)</span>
                         </button>
-                        <button class="tab-btn" data-tab="day2">
-                            <span class="tab-emoji">📅</span> 2日目 - 12/27(日)
+                        <button type="button" class="tab" role="tab" id="tab-staff-day2" aria-controls="staff-day2" aria-selected="false" data-tab="staff-day2" tabindex="-1">
+                            <span class="tab__day pixel-font">DAY 2</span><span class="tab__date">12/27(日)</span>
                         </button>
-                        <button class="tab-btn" data-tab="day3">
-                            <span class="tab-emoji">📅</span> 3日目 - 12/28(月)
+                        <button type="button" class="tab" role="tab" id="tab-staff-day3" aria-controls="staff-day3" aria-selected="false" data-tab="staff-day3" tabindex="-1">
+                            <span class="tab__day pixel-font">DAY 3</span><span class="tab__date">12/28(月)</span>
                         </button>
                     </div>
 
-                    <div class="detailed-schedule">
-                        <!-- 1日目 -->
-                        <div class="day-section tab-content active" id="day1">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th class="time-col">時刻</th>
-                                        <th class="location-col">場所（教室）</th>
-                                        <th class="activity-col">内容</th>
-                                        <th class="note-col">担当・備考</th>
-                                    </tr>
-                                </thead>
-                                <tbody data-staff-schedule-tbody="day1">
-                                    <!-- staff/schedule.js が staff/schedule-data.js から描画 -->
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="schedule pixel-card" data-staff-schedule-panels>
+                        <!-- staff/schedule.js が staff/schedule-data.js から描画 -->
+                    </div>
 
-                        <!-- 2日目 -->
-                        <div class="day-section tab-content" id="day2">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th class="time-col">時刻</th>
-                                        <th class="location-col">場所（教室）</th>
-                                        <th class="activity-col">内容</th>
-                                        <th class="note-col">担当・備考</th>
-                                    </tr>
-                                </thead>
-                                <tbody data-staff-schedule-tbody="day2">
-                                    <!-- staff/schedule.js が staff/schedule-data.js から描画 -->
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- 3日目 -->
-                        <div class="day-section tab-content" id="day3">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th class="time-col">時刻</th>
-                                        <th class="location-col">場所（教室）</th>
-                                        <th class="activity-col">内容</th>
-                                        <th class="note-col">担当・備考</th>
-                                    </tr>
-                                </thead>
-                                <tbody data-staff-schedule-tbody="day3">
-                                    <!-- staff/schedule.js が staff/schedule-data.js から描画 -->
-                                </tbody>
-                            </table>
-                        </div>
-
+                    <div class="staff-cards">
                         <!-- 食事情報 -->
-                        <div class="info-box meals-info-box">
-                            <h3 class="info-box-title">🍽️ 食事情報</h3>
-                            
-                            <h4 class="info-box-subtitle">📅 1日目（12/26）</h4>
-                            <ul class="info-box-list with-margin-bottom">
-                                <li>🍜 <strong>夕食:</strong> 1Fレストラン（17:00～18:00）</li>
+                        <div class="staff-card pixel-card">
+                            <h3 class="card-heading">食事情報</h3>
+                            <p class="staff-card__day">1日目（12/26）</p>
+                            <ul class="staff-list">
+                                <li><strong>夕食：</strong>1Fレストラン（17:00～18:00）</li>
                             </ul>
-
-                            <h4 class="info-box-subtitle">📅 2日目（12/27）</h4>
-                            <ul class="info-box-list with-margin-bottom">
-                                <li>🍳 <strong>朝食:</strong> 1Fレストラン（8:00～9:00）</li>
-                                <li>🍜 <strong>昼食:</strong> 研修室1～4（12:00～13:00）</li>
-                                <li>🍖 <strong>夕食（BBQ）:</strong> 外ピラミッドTAKIBI1～4，6（17:00～20:00）</li>
+                            <p class="staff-card__day">2日目（12/27）</p>
+                            <ul class="staff-list">
+                                <li><strong>朝食：</strong>1Fレストラン（8:00～9:00）</li>
+                                <li><strong>昼食：</strong>研修室1～4（12:00～13:00）</li>
+                                <li><strong>夕食（BBQ）：</strong>外ピラミッドTAKIBI1～4，6（18:00～20:00）</li>
                             </ul>
-
-                            <h4 class="info-box-subtitle">📅 3日目（12/28）</h4>
-                            <ul class="info-box-list no-margin-bottom">
-                                <li>🍳 <strong>朝食:</strong> 1Fレストラン（7:00～8:00）</li>
+                            <p class="staff-card__day">3日目（12/28）</p>
+                            <ul class="staff-list">
+                                <li><strong>朝食：</strong>1Fレストラン（7:00～8:00）</li>
                             </ul>
                         </div>
-                        
+
                         <!-- 重要事項 -->
-                        <div class="info-box important-info-box">
-                            <h3 class="info-box-title">📝 重要事項・チェックリスト</h3>
-                            <ul class="info-box-list">
-                                <li>✅ 緊急連絡先リストを常に携帯</li>
-                                <li>✅ 救急箱・AEDの場所を確認（館内マップ確認）</li>
-                                <li>✅ アレルギー情報の再確認（食事前に必ず確認）</li>
-                                <li>✅ カメラ・撮影機材のバッテリー確認</li>
-                                <li>✅ 参加者の健康状態を常に把握（毎朝の点呼時確認）</li>
-                                <li>✅ Wi-Fi接続情報の共有準備</li>
-                                <li>✅ 研修室1～4の事前確認（場所・設備）</li>
-                                <li>✅ 大浴場利用時間の管理（男子21:00～22:00）</li>
-                                <li>✅ 班長会議の進行準備（21:00～、各日）</li>
+                        <div class="staff-card pixel-card">
+                            <h3 class="card-heading">重要事項・チェックリスト</h3>
+                            <ul class="staff-list staff-list--check">
+                                <li>緊急連絡先リストを常に携帯</li>
+                                <li>救急箱・AEDの場所を確認（館内マップ確認）</li>
+                                <li>アレルギー情報の再確認（食事前に必ず確認）</li>
+                                <li>カメラ・撮影機材のバッテリー確認</li>
+                                <li>参加者の健康状態を常に把握（毎朝の点呼時確認）</li>
+                                <li>Wi-Fi接続情報の共有準備</li>
+                                <li>研修室1～4の事前確認（場所・設備）</li>
+                                <li>大浴場利用時間の管理（男子21:00～22:00）</li>
+                                <li>班長会議の進行準備（21:00～、各日）</li>
                             </ul>
                         </div>
-                        
+
                         <!-- その他注意事項 -->
-                        <div class="info-box other-notes-box">
-                            <h3 class="info-box-title">⚠️ その他注意事項</h3>
-                            <ul class="info-box-list">
-                                <li>🛁 <strong>大浴場:</strong> 23時まで利用可能</li>
-                                <li>🚗 <strong>駐車場:</strong> 無料（30分間）でご利用いただけます</li>
-                                <li>🚃 <strong>アクセス:</strong> JR城陽駅バス（13:07～）で参加者導線を確保</li>
-                                <li>📱 <strong>連絡体制:</strong> スタッフ間の連絡手段を確認</li>
-                                <li>🔒 <strong>貴重品管理:</strong> 参加者への注意喚起を徹底</li>
-                                <li>📸 <strong>写真撮影:</strong> 保護者への共有用に随時撮影</li>
+                        <div class="staff-card pixel-card">
+                            <h3 class="card-heading">その他注意事項</h3>
+                            <ul class="staff-list">
+                                <li><strong>大浴場：</strong>23時まで利用可能</li>
+                                <li><strong>駐車場：</strong>無料（30分間）でご利用いただけます</li>
+                                <li><strong>アクセス：</strong>JR城陽駅バス（13:07～）で参加者導線を確保</li>
+                                <li><strong>連絡体制：</strong>スタッフ間の連絡手段を確認</li>
+                                <li><strong>貴重品管理：</strong>参加者への注意喚起を徹底</li>
+                                <li><strong>写真撮影：</strong>保護者への共有用に随時撮影</li>
                             </ul>
                         </div>
                     </div>
@@ -175,18 +128,15 @@
             </section>
         </main>
 
-        <!-- フッター（共通コンポーネント / assets/footer.js が描画） -->
         <div id="site-footer"></div>
+        <a href="#top" class="to-top" data-to-top aria-label="ページの先頭へ戻る" hidden><span aria-hidden="true">▲</span><span class="pixel-font">TOP</span></a>
     </div>
 
-    <!-- JavaScript -->
+    <script src="staff-layout.js"></script>
     <script src="schedule-data.js"></script>
     <script src="schedule.js"></script>
-    <script src="../assets/sidebar.js"></script>
-    <script src="legacy-script.js"></script>
+    <script src="../script.js"></script>
+    <script src="staff.js"></script>
     <script src="auth.js"></script>
-    <script src="../assets/footer.js"></script>
 </body>
 </html>
-
-

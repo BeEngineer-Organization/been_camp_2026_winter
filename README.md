@@ -24,16 +24,20 @@ assets/
 ├── img/                # 広告LPから流用したイラスト（SVGO で最適化済み）
 ├── fav/                # ロゴ・ファビコン・ドット絵キャラクター
 ├── map/                # フロアマップ画像
-├── guide/              # 集合場所の写真・LINE QR
-├── sidebar.js          # スタッフページ用サイドバー
-└── footer.js           # スタッフページ用フッター
+└── guide/              # 集合場所の写真・LINE QR
 staff/                  # スタッフ専用ページ（パスワード認証）
-├── legacy-base.css     # スタッフページ用の共通スタイル（旧デザインを移設）
-└── legacy-script.js    # スタッフページ用の共通スクリプト（旧デザインを移設）
+├── schedule.html       # 詳細スケジュール（データは schedule-data.js）
+├── tokyo-arrival.html  # 東京・横浜チーム 行き帰り（データは tokyo-travel-data.js）
+├── items.html          # スタッフ持ち物チェック
+├── mtg-day1〜3.html    # 始礼・終礼
+├── staff-layout.js     # スタッフページ共通のヘッダー・メニュー・フッター（メニュー項目はここで編集）
+├── staff.css           # スタッフページにしかない部品のスタイル
+├── staff.js            # スタッフページにしかない動き（MTGの開閉・タブ・ログアウト）
+└── auth.js             # パスワード認証
 ```
 
-公開ページ（index / blog）とスタッフページはスタイル・スクリプトを分けています。
-公開ページを変更してもスタッフページの表示には影響しません。
+スタッフページは公開ページの `styles.css` / `script.js` を読み込み、同じデザイン（雪・角欠けカード・黄色×紺のボタン・タブ・表）で表示しています。
+公開ページの共通部品を変えるとスタッフページにも反映されるので、あわせて確認してください。
 
 ## 📝 よくある編集
 
@@ -47,6 +51,8 @@ staff/                  # スタッフ専用ページ（パスワード認証）
 | LINE QR・アカウント | `index.html` の「冬合宿用 LINE QR の差し替え場所」コメント |
 | 緊急連絡先の表示/非表示 | `index.html` の `contact__card--emergency` に `hidden` を付け外し |
 | ブログの公開日 | 各リンクの `data-available-from`（index.html・layout.js・blog/*.html） |
+| スタッフ用スケジュール | `staff/schedule-data.js` の `STAFF_SCHEDULE_DAYS` |
+| スタッフページのメニュー | `staff/staff-layout.js` の `STAFF_PAGES` / `MTG_DAYS` |
 
 ## 🎯 主な機能
 

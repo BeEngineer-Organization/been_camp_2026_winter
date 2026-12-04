@@ -1,0 +1,866 @@
+@charset "UTF-8";
+
+/* =========================================================
+   スタッフページ（staff/）専用スタイル
+   土台（色・カード・ボタン・タブ・ヘッダー・メニュー・スケジュール表・
+   チェックリスト・フッター）は公開ページの ../styles.css をそのまま使い、
+   ここではスタッフページにしかない部品だけを足す。
+   ブレークポイントは ../styles.css と同じ：1023px 以下 = タブレット / 767px 以下 = SP
+   ========================================================= */
+
+.content-hidden {
+    display: none;
+}
+
+/* =========================================================
+   パスワード画面
+   ========================================================= */
+.login {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 24px var(--gutter);
+    overflow-y: auto;
+}
+
+.login__box {
+    --shade: var(--navy);
+    width: min(440px, 100%);
+    padding: 40px 36px 36px;
+    color: var(--navy);
+    text-align: center;
+}
+
+.login__logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 26px;
+    padding: 10px 18px;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.login__logos img:first-child {
+    width: 96px;
+}
+
+.login__logos span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.login__logos img:last-child {
+    width: 34px;
+}
+
+.login__en {
+    color: var(--blue);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.login__title {
+    margin-top: 6px;
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.login__text {
+    margin-top: 6px;
+    color: #3f5870;
+    font-size: 14px;
+}
+
+.login__input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 22px;
+    padding: 0 16px;
+    border: 3px solid var(--navy);
+    background: var(--ice);
+    color: var(--navy);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.login__input:focus {
+    outline: none;
+    background: var(--white);
+    box-shadow: 4px 4px 0 var(--blue);
+}
+
+.login__btn {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.login__btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.login__error {
+    display: none;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 2px solid #c8414b;
+    background: #fff0f1;
+    color: #b3343e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login__error.show {
+    display: block;
+}
+
+/* =========================================================
+   ヘッダー・メニュー（スタッフ用の追加分）
+   ========================================================= */
+.staff-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 4px;
+    padding: 4px 14px 4px 4px;
+    border: 2px solid var(--white);
+    border-radius: 999px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.staff-tag .pixel-font {
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.staff-menu__anchors {
+    margin-top: 14px;
+    padding-bottom: 14px;
+    border-bottom: 3px dotted var(--sky);
+}
+
+.staff-menu__anchors ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.staff-menu__anchor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 2px solid var(--navy);
+    background: var(--cream);
+    box-shadow: 3px 3px 0 var(--navy);
+    color: var(--navy);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.staff-menu__anchor:hover {
+    background: var(--yellow);
+}
+
+.site-menu__day.is-active {
+    border-color: var(--navy);
+    background: var(--yellow);
+    color: var(--navy);
+}
+
+.staff-logout {
+    display: block;
+    margin: 18px 0 0 auto;
+    padding: 6px 16px;
+    border: 2px solid #7a8fa3;
+    background: var(--white);
+    color: #4d6378;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.staff-logout:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+/* =========================================================
+   ページ見出し（ファーストビューの縮小版）
+   ========================================================= */
+.staff-hero {
+    position: relative;
+    padding: calc(var(--header-h) + clamp(32px, 6vw, 72px)) 0 clamp(8px, 2vw, 24px);
+    color: var(--white);
+    text-align: center;
+    overflow-x: clip;
+}
+
+.staff-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.staff-hero__title {
+    margin-top: 28px;
+    font-family: var(--font-head);
+    font-size: clamp(30px, 4.6vw, 52px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-shadow: 3px 4px 0 var(--navy);
+    text-wrap: balance;
+}
+
+/* サブタイトル：FV の「冬合宿のご案内」と同じクリーム色のリボン */
+.staff-hero .fv__title-sub {
+    margin-top: 22px;
+    font-size: clamp(17px, 1.8vw, 22px);
+}
+
+.staff-hero__info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+    margin-top: 30px;
+}
+
+.staff-hero__info li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 2px solid var(--white);
+    background: rgb(16 44 71 / 0.28);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.staff-hero__info svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: var(--cream);
+}
+
+.staff-hero__clouds {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.staff-hero__clouds img {
+    position: absolute;
+    top: calc(var(--header-h) + 10px);
+}
+
+.staff-hero__clouds img:first-child {
+    left: max(-120px, 50% - 860px);
+    width: clamp(260px, 30vw, 460px);
+}
+
+.staff-hero__clouds img:last-child {
+    right: max(-40px, 50% - 760px);
+    top: calc(var(--header-h) + 60px);
+    width: clamp(140px, 15vw, 220px);
+}
+
+/* スタッフページのセクションは FV が小さい分、上の余白を詰める */
+.staff-main .section {
+    padding-top: clamp(48px, 6vw, 80px);
+}
+
+/* =========================================================
+   情報カード（食事・重要事項・注意事項 / スタッフ向けメモ）
+   ========================================================= */
+.staff-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 28px;
+    margin-top: 48px;
+}
+
+.staff-card {
+    --shade: var(--navy);
+    padding: 26px 26px 28px;
+    color: var(--navy);
+}
+
+.staff-card--wide {
+    grid-column: 1 / -1;
+}
+
+.staff-card__day {
+    display: inline-block;
+    margin: 14px 0 4px;
+    padding: 1px 10px;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.staff-card__day:first-of-type {
+    margin-top: 4px;
+}
+
+/* 箇条書き：先頭に青い四角のドット */
+.staff-list li {
+    position: relative;
+    padding: 7px 0 7px 20px;
+    border-bottom: 2px dotted rgb(64 154 214 / 0.45);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.staff-list li:last-child {
+    border-bottom: 0;
+}
+
+.staff-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: calc(7px + 0.82em - 4px);
+    width: 8px;
+    height: 8px;
+    background: var(--sky);
+}
+
+.staff-list strong {
+    color: var(--blue);
+}
+
+/* チェック項目：先頭をピクセル風のチェックマークにする */
+.staff-list--check li {
+    padding-left: 30px;
+}
+
+.staff-list--check li::before {
+    left: 0;
+    top: calc(7px + 0.82em - 9px);
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--navy);
+    background: var(--yellow);
+}
+
+.staff-list--check li::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: calc(7px + 0.82em - 5px);
+    width: 9px;
+    height: 5px;
+    border-left: 3px solid var(--navy);
+    border-bottom: 3px solid var(--navy);
+    rotate: -45deg;
+}
+
+/* 2列に並べる箇条書き（幅の広いカード用） */
+.staff-list--cols {
+    columns: 2;
+    column-gap: 40px;
+}
+
+.staff-list--cols li {
+    break-inside: avoid;
+}
+
+/* =========================================================
+   東京・横浜チーム：行き帰りの表
+   ========================================================= */
+.travel {
+    --shade: var(--navy);
+    padding: 22px 28px 20px;
+    color: var(--navy);
+}
+
+.travel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--navy);
+}
+
+.travel-head__date {
+    color: var(--blue);
+    font-family: var(--font-head);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+}
+
+.travel-head__direction {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.travel-head__train {
+    color: #3f5870;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.travel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.travel-table th {
+    padding: 12px;
+    border-bottom: 2px solid var(--navy);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-align: left;
+}
+
+.travel-table th:nth-child(1) { width: 14%; }
+.travel-table th:nth-child(2) { width: 40%; }
+
+.travel-table td {
+    padding: 12px;
+    border-bottom: 2px dotted rgb(64 154 214 / 0.55);
+    vertical-align: top;
+}
+
+.travel-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.travel-table__time {
+    color: var(--blue);
+    font-family: var(--font-pixel);
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.travel-table__detail {
+    font-weight: 800;
+}
+
+.travel-table__note {
+    color: #2d4760;
+    font-size: 14px;
+}
+
+.travel-table__note a {
+    color: var(--blue);
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+/* =========================================================
+   持ち物チェック（スタッフ用）
+   ========================================================= */
+.staff-main .checklist-box {
+    --shade: var(--navy);
+}
+
+/* =========================================================
+   MTG（始礼・終礼）：開閉できるカード
+   ========================================================= */
+.mtg-list-wrap {
+    display: grid;
+    gap: 40px;
+}
+
+.mtg-section {
+    --shade: var(--navy);
+    color: var(--navy);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.mtg-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 22px 28px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    text-align: left;
+}
+
+.mtg-header__en {
+    flex: 0 0 auto;
+    padding: 3px 12px;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--font-pixel);
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+}
+
+.mtg-title {
+    flex: 1;
+    font-family: var(--font-head);
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+}
+
+/* 開閉の印：黄色の四角の中に紺の ▼ */
+.mtg-toggle-icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--navy);
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--navy);
+    transition: background-color 0.12s;
+}
+
+.mtg-toggle-icon::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-top: 9px solid var(--navy);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    translate: -50% -35%;
+    transition: rotate 0.25s steps(3);
+}
+
+.mtg-header:hover .mtg-toggle-icon {
+    background: var(--yellow-hover);
+}
+
+.mtg-section.is-open .mtg-toggle-icon::before {
+    rotate: 180deg;
+    translate: -50% -65%;
+}
+
+.mtg-content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+}
+
+.mtg-inner {
+    margin: 0 28px;
+    padding: 8px 0 32px;
+    border-top: 3px dotted var(--sky);
+}
+
+.mtg-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 10px;
+    color: var(--blue);
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+}
+
+.mtg-subtitle::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--navy);
+}
+
+.mtg-list li {
+    position: relative;
+    padding: 8px 0 8px 22px;
+    border-bottom: 2px dotted rgb(64 154 214 / 0.45);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.mtg-list li:last-child {
+    border-bottom: 0;
+}
+
+.mtg-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: calc(8px + 0.85em - 4px);
+    width: 8px;
+    height: 8px;
+    background: var(--sky);
+}
+
+.mtg-list strong,
+.mtg-inner p > strong {
+    color: var(--blue);
+}
+
+.mtg-inner > p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 役割分担 */
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.role-card {
+    padding: 14px 16px 16px;
+    border: 2px solid var(--blue);
+    background: var(--ice);
+    box-shadow: 4px 4px 0 var(--blue);
+}
+
+.role-card h4 {
+    color: var(--blue);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.role-card p {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.role-card small {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 2px dotted rgb(64 154 214 / 0.5);
+    color: #3f5870;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* タイムライン */
+.timeline-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 2px dotted rgb(64 154 214 / 0.45);
+}
+
+.timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.timeline-time {
+    color: var(--blue);
+    font-family: var(--font-pixel);
+    font-size: 21px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.timeline-desc {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   タブレット（1023px 以下）
+   ========================================================= */
+@media (max-width: 1023px) {
+    .staff-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .staff-cards .staff-card:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================================
+   SP（767px 以下）
+   ========================================================= */
+@media (max-width: 767px) {
+    .login__box {
+        padding: 32px 20px 26px;
+    }
+
+    .staff-tag {
+        padding: 3px;
+        margin-right: 2px;
+    }
+
+    .staff-tag__text {
+        display: none;
+    }
+
+    .staff-hero__title {
+        margin-top: 22px;
+        text-shadow: 2px 3px 0 var(--navy);
+    }
+
+    .staff-hero .fv__title-sub {
+        padding: 5px 26px;
+    }
+
+    .staff-hero__info {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 24px;
+    }
+
+    .staff-hero__info li {
+        font-size: 14px;
+    }
+
+    .staff-hero__clouds img:first-child {
+        left: -90px;
+        width: 200px;
+    }
+
+    .staff-hero__clouds img:last-child {
+        right: -30px;
+        width: 110px;
+    }
+
+    .staff-cards {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 36px;
+    }
+
+    .staff-card {
+        padding: 22px 18px 22px;
+    }
+
+    .staff-list--cols {
+        columns: 1;
+    }
+
+    /* 行き帰りの表：1行ずつのカードに */
+    .travel {
+        padding: 18px 14px 10px;
+    }
+
+    .travel-table thead {
+        display: none;
+    }
+
+    .travel-table,
+    .travel-table tbody {
+        display: block;
+    }
+
+    .travel-table tr {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+        padding: 12px 2px;
+        border-bottom: 2px dotted rgb(64 154 214 / 0.55);
+    }
+
+    .travel-table tr:last-child {
+        border-bottom: 0;
+    }
+
+    .travel-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .travel-table__time {
+        font-size: 20px;
+    }
+
+    .travel-table__note {
+        grid-column: 1 / -1;
+        font-size: 13px;
+    }
+
+    .travel-table__note:empty {
+        display: none;
+    }
+
+    /* MTG */
+    .mtg-list-wrap {
+        gap: 28px;
+    }
+
+    .mtg-header {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 18px 16px;
+    }
+
+    .mtg-header__en {
+        font-size: 18px;
+    }
+
+    .mtg-title {
+        flex-basis: calc(100% - 60px);
+        order: 3;
+        font-size: 18px;
+    }
+
+    .mtg-toggle-icon {
+        order: 2;
+        width: 36px;
+        height: 36px;
+        margin-left: auto;
+    }
+
+    .mtg-inner {
+        margin: 0 16px;
+        padding-bottom: 24px;
+    }
+
+    .mtg-subtitle {
+        font-size: 16px;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-time {
+        font-size: 19px;
+    }
+}

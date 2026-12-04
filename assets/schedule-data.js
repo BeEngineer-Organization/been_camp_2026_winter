@@ -96,7 +96,7 @@ window.SCHEDULE_DAYS = [
       {
         time: '8:00～9:00',
         location: '研修室1～4',
-        activity: '朝活（授業）',
+        activity: '朝活',
         note: '全体での朝の活動',
       },
       {
@@ -118,7 +118,7 @@ window.SCHEDULE_DAYS = [
         note: 'CHAPTER 2 グループ開発②<br>グループで相談しながら<br>オリジナル機能を実装していく！',
       },
       {
-        time: '17:00～20:00',
+        time: '18:00～20:00',
         location: '外・ピラミッド<br>TAKIBI1～4，6',
         activity: 'BBQ',
         note: 'コミュニケーションを楽しもう',
@@ -156,7 +156,7 @@ window.SCHEDULE_DAYS = [
       {
         time: '8:00～9:00',
         location: '研修室1～4',
-        activity: '朝活（授業）',
+        activity: '朝活',
         note: '荷物を持って研修室へ<br>全体での朝の活動',
       },
       {

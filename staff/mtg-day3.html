@@ -3,61 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="../assets/fav/favicon.svg">
     <meta name="robots" content="noindex, nofollow">
-    <title>3日目 MTG | BeEngineer Camp</title>
-    <link rel="stylesheet" href="legacy-base.css">
-    <link rel="stylesheet" href="styles.css">
+    <title>3日目 MTG｜スタッフ専用 | BeEngineer × LOGOS LAND</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/fav/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="staff.css">
 </head>
-<body class="staff-page">
-    <!-- パスワード入力画面 -->
-    <div class="password-overlay" id="passwordOverlay">
-        <div class="password-box">
-            <h2>🔒 スタッフ専用ページ</h2>
-            <p>パスワードを入力してください</p>
-            <input 
-                type="password" 
-                class="password-input" 
-                id="passwordInput" 
-                placeholder="パスワードを入力"
-            />
-            <button class="password-btn" id="passwordBtn">ログイン</button>
-            <p class="password-error" id="passwordError">❌ パスワードが正しくありません</p>
+<body id="top" class="staff" data-mtg-page>
+    <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
+
+    <!-- パスワード入力画面（auth.js） -->
+    <div class="login" id="passwordOverlay">
+        <div class="login__box pixel-card">
+            <p class="login__logos"><img src="../assets/img/logo-beengineer-white.svg" alt="BeEngineer" width="198" height="79"><span aria-hidden="true">×</span><img src="../assets/img/logo-logosland-white.svg" alt="LOGOS LAND" width="105" height="168"></p>
+            <p class="login__en pixel-font">STAFF ONLY</p>
+            <p class="login__title">スタッフ専用ページ</p>
+            <p class="login__text">パスワードを入力してください</p>
+            <input type="password" class="login__input" id="passwordInput" placeholder="パスワード" autocomplete="current-password" aria-label="パスワード">
+            <button type="button" class="btn login__btn" id="passwordBtn">ログイン</button>
+            <p class="login__error" id="passwordError" role="alert">パスワードが正しくありません</p>
         </div>
     </div>
 
-    <!-- メインコンテンツ -->
-    <div id="mainContent" class="content-hidden">
-        <!-- ハンバーガー / サイドバー / オーバーレイ（共通コンポーネント / assets/sidebar.js が描画） -->
-        <div id="site-sidebar" data-variant="staff-mtg"></div>
+    <!-- メインコンテンツ（パスワード認証後に表示） -->
+    <div class="content-hidden" id="mainContent">
+        <a class="skip-link" href="#main">本文へスキップ</a>
+        <div id="site-header"></div>
 
-        <!-- メインコンテンツ -->
-        <main class="main-content">
-            <!-- ヘッダー -->
-            <section id="hero" class="hero">
-                <div class="hero-content">
-                    <div class="hero-panel">
-                        <span class="staff-badge">🔒 スタッフ専用</span>
-                        <h1 class="hero-title">3日目 MTG</h1>
-                        <p class="hero-subtitle">BeEngineer Programming Camp<br>始礼・終礼</p>
-                        <div class="hero-date">12/28<small>(月)</small></div>
-                        <div class="hero-location">📍 ロゴスランド京都（京都府城陽市）</div>
-                    </div>
+        <main id="main" class="staff-main">
+            <section class="staff-hero">
+                <div class="staff-hero__clouds" aria-hidden="true">
+                    <img src="../assets/img/cloud-left.svg" alt="" width="2172" height="724">
+                    <img src="../assets/img/cloud-right.svg" alt="" width="795" height="379">
+                </div>
+                <div class="container staff-hero__inner">
+                    <p class="fv__badge"><span class="pixel-font">STAFF ONLY</span>運営スタッフ用</p>
+                    <h1 class="staff-hero__title">3日目 MTG</h1>
+                    <p class="fv__title-sub">始礼・終礼</p>
+                    <ul class="staff-hero__info">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg>12月28日(月)</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 2.2a5.3 5.3 0 0 1 5.3 5.3c0 3.3-3.6 7.6-5.3 9.4-1.7-1.8-5.3-6.1-5.3-9.4A5.3 5.3 0 0 1 12 4.2zm0 2.3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>ロゴスランド京都（京都府城陽市）</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- MTGコンテンツ -->
-            <section class="section">
+            <section class="section" id="mtg" aria-label="始礼・終礼">
                 <div class="container">
+                    <div class="mtg-list-wrap">
                     <!-- 始礼 -->
-                    <div class="mtg-section" data-mtg-section id="shirei">
-                        <div class="mtg-header">
-                            <h2 class="mtg-title">📝 始礼（6:00～6:20）</h2>
-                            <span class="mtg-toggle-icon">▼</span>
-                        </div>
+                    <div class="mtg-section pixel-card" data-mtg-section id="shirei">
+                        <h2 class="mtg-heading"><button type="button" class="mtg-header" aria-expanded="false"><span class="mtg-header__en">OPENING</span><span class="mtg-title">始礼（6:00～6:20）</span><span class="mtg-toggle-icon" aria-hidden="true"></span></button></h2>
                         <div class="mtg-content">
                             <div class="mtg-inner">
-                                <h3 class="mtg-subtitle">🎯 本日の目標</h3>
+                                <h3 class="mtg-subtitle">本日の目標</h3>
                                 <ul class="mtg-list">
                                     <li>最終日の緊張感を保ちつつ、良い締めくくりを</li>
                                     <li>BeEnCupを全員が楽しめる形で運営する</li>
@@ -66,7 +67,7 @@
                                     <li>忘れ物ゼロでの解散</li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">✅ 確認事項</h3>
+                                <h3 class="mtg-subtitle">確認事項</h3>
                                 <ul class="mtg-list">
                                     <li><strong>スタッフミーティング:</strong> 6:00～6:20（朝食・朝活・授業・閉会式までの流れを確認）</li>
                                     <li><strong>起床確認:</strong> 6:30～7:00 各部屋<br>・<strong>荷物を持って7:00の教室集合を目指し、班ごとに順次移動</strong></li>
@@ -79,7 +80,7 @@
                                     <li><strong>解散:</strong> 13:00～ エントランス（保護者対応・駅誘導）</li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">📚 本日の進行（計4時間）</h3>
+                                <h3 class="mtg-subtitle">本日の進行（計4時間）</h3>
                                 <div class="timeline">
                                     <div class="timeline-item">
                                         <span class="timeline-time">9:00～10:30</span>
@@ -95,72 +96,72 @@
                                     </div>
                                 </div>
 
-                                <h3 class="mtg-subtitle">👥 役割分担</h3>
+                                <h3 class="mtg-subtitle">役割分担</h3>
                                 <div class="role-grid">
                                     <div class="role-card">
-                                        <h4>📸 撮影担当</h4>
+                                        <h4>撮影担当</h4>
                                         <p>全員で対応！</p>
                                         <small>朝食・授業・閉講式・集合写真</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>💻 授業担当</h4>
+                                        <h4>授業担当</h4>
                                         <p>井ノ本</p>
                                         <small>9:00～12:00</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🏆 閉講式進行</h4>
+                                        <h4>閉講式進行</h4>
                                         <p>全員で盛り上げる！</p>
                                         <small>12:00～13:00</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🚗 解散対応</h4>
+                                        <h4>解散対応</h4>
                                         <p>全スタッフ</p>
                                         <small>エントランス・駅誘導・昼食チームに留意</small>
                                     </div>
                                 </div>
 
-                                <h3 class="mtg-subtitle">🚗 帰り（13:00～解散）の担当分け</h3>
+                                <h3 class="mtg-subtitle">帰り（13:00～解散）の担当分け</h3>
                                 <div class="role-grid">
                                     <div class="role-card">
-                                        <h4>🚙 昼食なし・送迎</h4>
+                                        <h4>昼食なし・送迎</h4>
                                         <p>藤原</p>
                                         <small>引率して駐車場まで移動</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🚌 昼食なし・バス</h4>
+                                        <h4>昼食なし・バス</h4>
                                         <p>藤原</p>
                                         <small>引率してバス停まで移動。状況次第でバスに同乗 or バス停で解散</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🚙 昼食あり・送迎</h4>
+                                        <h4>昼食あり・送迎</h4>
                                         <p>内田</p>
                                         <small>昼食会場まで移動 → 昼食後にお見送り</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🚌 昼食あり・バス</h4>
+                                        <h4>昼食あり・バス</h4>
                                         <p>東・山口</p>
                                         <small>昼食会場まで移動 → 昼食後にバス停へ → バスに同乗しJR城陽駅まで送り届ける → ロゴスランドまで戻ってくる</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🚄 飯田橋・横浜</h4>
+                                        <h4>飯田橋・横浜</h4>
                                         <p>杉野</p>
                                         <small>帰路の引率</small>
                                     </div>
                                     <div class="role-card">
-                                        <h4>🧹 フリー / 片付け</h4>
+                                        <h4>フリー / 片付け</h4>
                                         <p>井ノ本・市川</p>
                                         <small>手が空いていれば教室の片付け、手が空いていなければ施錠して昼食会場への引率などのヘルプに回る</small>
                                     </div>
                                 </div>
 
-                                <h3 class="mtg-subtitle">🗣️ 本日のスタッフミーティング</h3>
+                                <h3 class="mtg-subtitle">本日のスタッフミーティング</h3>
                                 <ul class="mtg-list">
                                     <li><strong>6:00～6:20:</strong> 朝食・朝活・授業・閉会式までの流れの確認</li>
                                     <li><strong>12:30～12:40（目安）:</strong> 解散後の流れの確認<br>・藤原さん主導で<strong>生徒にアンケートを書いてもらっている時間</strong>に実施<br>・<strong>所要時間が短いので注意</strong></li>
                                     <li><strong>解散後:</strong> ロゴスランドの研修室で大振り返り会</li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">⚠️ 重要注意事項</h3>
+                                <h3 class="mtg-subtitle">重要注意事項</h3>
                                 <ul class="mtg-list">
                                     <li>🏆 <strong>閉講式の空気作り:</strong> 繋がから始まり、キュッと締める</li>
                                     <li>🧳 <strong>荷物管理:</strong> 起床後、荷物を持って7:00に教室集合 → 教室に置いてから朝食へ（忘れ物注意）</li>
@@ -169,7 +170,7 @@
                                     <li>👋 <strong>保護者対応:</strong> 丁寧な挨拶、3日間の様子共有</li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">📋 タイムライン</h3>
+                                <h3 class="mtg-subtitle">タイムライン</h3>
                                 <div class="timeline">
                                     <div class="timeline-item">
                                         <span class="timeline-time">6:00～6:20</span>
@@ -213,14 +214,11 @@
                     </div>
 
                     <!-- 終礼 -->
-                    <div class="mtg-section" data-mtg-section id="shurei">
-                        <div class="mtg-header">
-                            <h2 class="mtg-title">📝 終礼・大振り返り会（解散後／研修室）</h2>
-                            <span class="mtg-toggle-icon">▼</span>
-                        </div>
+                    <div class="mtg-section pixel-card" data-mtg-section id="shurei">
+                        <h2 class="mtg-heading"><button type="button" class="mtg-header" aria-expanded="false"><span class="mtg-header__en">CLOSING</span><span class="mtg-title">終礼・大振り返り会（解散後／研修室）</span><span class="mtg-toggle-icon" aria-hidden="true"></span></button></h2>
                         <div class="mtg-content">
                             <div class="mtg-inner">
-                                <h3 class="mtg-subtitle">✅ 3日間の総括</h3>
+                                <h3 class="mtg-subtitle">3日間の総括</h3>
                                 <ul class="mtg-list">
                                     <li><strong>全体の評価</strong></li>
                                     <li><strong>特に良かった点</strong></li>
@@ -228,7 +226,7 @@
                                     <li><strong>次回への提案</strong></li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">👥 生徒の成長</h3>
+                                <h3 class="mtg-subtitle">生徒の成長</h3>
                                 <ul class="mtg-list">
                                     <li><strong>技術面での成長</strong></li>
                                     <li><strong>コミュニケーション面</strong></li>
@@ -236,7 +234,7 @@
                                     <li><strong>チームワーク</strong></li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">📝 本日の振り返り</h3>
+                                <h3 class="mtg-subtitle">本日の振り返り</h3>
                                 <ul class="mtg-list">
                                     <li><strong>BeEnCupの運営</strong>（進行・グループ分け・座席配置）</li>
                                     <li><strong>閉講式の様子</strong></li>
@@ -246,7 +244,7 @@
                                     <li><strong>トラブル・事故</strong></li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">📊 スタッフ各自の感想・反省</h3>
+                                <h3 class="mtg-subtitle">スタッフ各自の感想・反省</h3>
                                 <ul class="mtg-list">
                                     <li><strong>井ノ本:</strong></li>
                                     <li><strong>藤原:</strong></li>
@@ -259,7 +257,7 @@
                                     <li><strong>杉野:</strong></li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">✅ 終了後の作業</h3>
+                                <h3 class="mtg-subtitle">終了後の作業</h3>
                                 <ul class="mtg-list">
                                     <li>□ 全教室の最終チェック完了</li>
                                     <li>□ 備品の返却・片付け完了</li>
@@ -271,8 +269,8 @@
                                     <li>□ 各校舎への連絡</li>
                                 </ul>
 
-                                <h3 class="mtg-subtitle">🎉 お疲れ様でした！</h3>
-                                <p style="color: var(--color-text); line-height: 1.8; margin-top: 1rem;">
+                                <h3 class="mtg-subtitle">お疲れ様でした！</h3>
+                                <p>
                                     3日間の合宿、本当にお疲れ様でした！<br>
                                     生徒たちの成長を間近で見守ることができ、スタッフ一同、貴重な経験となりました。<br>
                                     このファイルは今後の合宿運営の参考資料として保管してください。
@@ -280,20 +278,18 @@
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
             </section>
-
-            <!-- フッター（共通コンポーネント / assets/footer.js が描画） -->
-            <div id="site-footer"></div>
         </main>
+
+        <div id="site-footer"></div>
+        <a href="#top" class="to-top" data-to-top aria-label="ページの先頭へ戻る" hidden><span aria-hidden="true">▲</span><span class="pixel-font">TOP</span></a>
     </div>
 
-    <!-- JavaScript -->
-    <script src="../assets/sidebar.js"></script>
-    <script src="legacy-script.js"></script>
+    <script src="staff-layout.js"></script>
+    <script src="../script.js"></script>
+    <script src="staff.js"></script>
     <script src="auth.js"></script>
-    <script src="mtg.js"></script>
-    <script src="../assets/footer.js"></script>
 </body>
 </html>
-

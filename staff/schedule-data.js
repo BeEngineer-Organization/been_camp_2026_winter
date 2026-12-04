@@ -43,7 +43,7 @@ window.STAFF_SCHEDULE_DAYS = [
         time: '15:00～17:00',
         location: '研修室1～4',
         activity: '授業',
-        note: '今回のトランプゲームのルール確認<br>初期コードを理解①',
+        note: 'CHAPTER 1 ベースアプリの開発①<br>DjangoでSNSアプリをつくり始めよう',
       },
       {
         time: '17:00～18:00',
@@ -61,7 +61,7 @@ window.STAFF_SCHEDULE_DAYS = [
         time: '19:00～21:00',
         location: '研修室1～4',
         activity: '授業',
-        note: '初期コードを理解②',
+        note: 'CHAPTER 1 ベースアプリの開発②',
       },
       {
         time: '21:00～24:00',
@@ -75,28 +75,28 @@ window.STAFF_SCHEDULE_DAYS = [
     id: 'day2',
     items: [
       {
-        time: '6:30～7:00',
+        time: '6:00～7:00',
         location: '各部屋',
         activity: '起床',
         note: '各班で協力して起床',
       },
       {
         time: '7:00～8:00',
-        location: '研修室1～4',
-        activity: '朝活（授業）',
-        note: '全体での朝の活動',
-      },
-      {
-        time: '8:00～9:00',
         location: '1Fレストラン',
         activity: '朝食',
         note: '班ごとに食事',
       },
       {
+        time: '8:00～9:00',
+        location: '研修室1～4',
+        activity: '朝活',
+        note: '全体での朝の活動',
+      },
+      {
         time: '9:00～12:00',
         location: '研修室1～4',
         activity: '授業',
-        note: 'ターンの得点で場合分け<br>山札のカウンティング①',
+        note: 'CHAPTER 2 グループ開発①<br>役割分担をして開発スタート',
       },
       {
         time: '12:00～13:00',
@@ -108,10 +108,10 @@ window.STAFF_SCHEDULE_DAYS = [
         time: '13:00～17:00',
         location: '研修室1～4',
         activity: '授業',
-        note: '山札のカウンティング②<br>ルールや進め方の共有<br>戦略を実装していく！',
+        note: 'CHAPTER 2 グループ開発②<br>グループで相談しながら<br>オリジナル機能を実装していく！',
       },
       {
-        time: '17:00～20:00',
+        time: '18:00～20:00',
         location: '外・ピラミッド<br>TAKIBI1～4，6',
         activity: 'BBQ',
         note: 'コミュニケーションを楽しもう',
@@ -120,7 +120,7 @@ window.STAFF_SCHEDULE_DAYS = [
         time: '20:00～21:00',
         location: '研修室1～4',
         activity: '授業',
-        note: '＜続＞戦略を実装していく！',
+        note: '＜続＞オリジナル機能を実装していく！',
       },
       {
         time: '21:00～24:00',
@@ -134,7 +134,7 @@ window.STAFF_SCHEDULE_DAYS = [
     id: 'day3',
     items: [
       {
-        time: '6:30～7:00',
+        time: '6:00～7:00',
         location: '各部屋',
         activity: '起床',
         note: '各班で協力して起床',
@@ -148,14 +148,14 @@ window.STAFF_SCHEDULE_DAYS = [
       {
         time: '8:00～9:00',
         location: '研修室1～4',
-        activity: '朝活（授業）',
+        activity: '朝活',
         note: '荷物を持って研修室へ<br>全体での朝の活動',
       },
       {
         time: '9:00～12:00',
         location: '研修室1～4',
         activity: '授業',
-        note: '総仕上げ',
+        note: '最後の仕上げ<br>CHAPTER 3 開発したアプリの発表',
       },
       {
         time: '12:00～13:00',
