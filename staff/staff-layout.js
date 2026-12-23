@@ -9,7 +9,7 @@
  *
  * - メニュー項目は STAFF_PAGES / MTG_DAYS を編集すれば全スタッフページに反映される。
  * - 開閉などの動きは ../script.js の initMenu() が担当する。
- * - MTG ページ（body[data-mtg-page]）では、メニューの先頭に「始礼 / 終礼」へのリンクを出す。
+ * - MTG ページ（body[data-mtg-page]）では、メニューの先頭にページ内の各ミーティングへのリンクを出す。
  */
 (function () {
   const COPYRIGHT_YEAR = 2026;
@@ -41,13 +41,13 @@
     <span class="${cls}__cross" aria-hidden="true">×</span>
     <img src="${assetsBase}img/logo-logosland-white.svg" alt="LOGOS LAND" class="${cls}__logo-logos" width="105" height="168">`;
 
-  // MTG ページ：ページ内の始礼・終礼へのリンク
-  const mtgAnchors = isMtgPage ? `
+  // MTG ページ：ページ内の各スタッフミーティングへのリンク（[data-mtg-section] の id と data-mtg-label から作る）
+  const mtgSections = isMtgPage ? Array.from(document.querySelectorAll('[data-mtg-section][id]')) : [];
+  const mtgAnchors = mtgSections.length ? `
         <div class="staff-menu__anchors">
           <p class="site-menu__sub">このページ</p>
           <ul>
-            <li><a href="#shirei" class="staff-menu__anchor" data-mtg-link="shirei">始礼</a></li>
-            <li><a href="#shurei" class="staff-menu__anchor" data-mtg-link="shurei">終礼</a></li>
+            ${mtgSections.map((s) => `<li><a href="#${s.id}" class="staff-menu__anchor" data-mtg-link="${s.id}">${s.dataset.mtgLabel || s.id}</a></li>`).join('')}
           </ul>
         </div>` : '';
 
@@ -74,7 +74,7 @@
             <li style="--i:${STAFF_PAGES.length}"><a href="${rootBase}index.html" class="site-menu__link"><span class="site-menu__num">${String(STAFF_PAGES.length + 1).padStart(2, '0')}</span><span>案内ページ（公開）</span></a></li>
         </ol>
         <div class="site-menu__blog">
-          <p class="site-menu__sub">スタッフMTG（始礼・終礼）</p>
+          <p class="site-menu__sub">スタッフMTG</p>
           <ul>
             ${MTG_DAYS.map((d) => `<li><a href="${staffBase}mtg-day${d.n}.html" class="site-menu__day${current(`mtg-day${d.n}.html`)}"><b>${d.n}日目</b><small>${d.date}</small></a></li>`).join('')}
           </ul>

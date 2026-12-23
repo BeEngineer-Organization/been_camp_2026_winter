@@ -396,7 +396,7 @@
 }
 
 /* =========================================================
-   MTG（始礼・終礼）：開閉できるカード
+   MTG（スタッフミーティング）：開閉できるカード
    ========================================================= */
 .mtg-list-wrap {
     display: grid;
@@ -607,6 +607,92 @@
     line-height: 1.7;
 }
 
+/* 行程表（時間／行動・実施内容／注意点・運営ポイント） */
+.mtg-table-wrap {
+    margin-top: 6px;
+}
+
+.mtg-table {
+    width: 100%;
+    border: 2px solid var(--navy);
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+.mtg-table thead th {
+    padding: 10px 14px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: left;
+}
+
+.mtg-table thead th:nth-child(1) { width: 120px; }
+.mtg-table thead th:nth-child(2) { width: 24%; }
+
+.mtg-table tbody td,
+.mtg-table tbody th {
+    padding: 12px 14px;
+    border-top: 2px dotted rgb(64 154 214 / 0.45);
+    vertical-align: top;
+    text-align: left;
+}
+
+.mtg-table__time {
+    color: var(--blue);
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.mtg-table__act {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.mtg-note {
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.mtg-note + .mtg-note {
+    margin-top: 4px;
+}
+
+.mtg-note__tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 8px;
+    background: var(--ice);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+/* 意義・※注意：行程表で赤字だった箇所 */
+.mtg-note--meaning,
+.mtg-note--warn {
+    color: #b3343e;
+    font-weight: 700;
+}
+
+.mtg-note--meaning .mtg-note__tag,
+.mtg-note--warn .mtg-note__tag {
+    background: #fff0f1;
+    color: #b3343e;
+}
+
+.mtg-note--meaning {
+    margin-top: 8px !important;
+    padding: 6px 10px;
+    border-left: 4px solid #c8414b;
+    background: #fff7f7;
+}
+
 /* =========================================================
    タブレット（1023px 以下）
    ========================================================= */
@@ -727,5 +813,44 @@
 
     .timeline-time {
         font-size: 19px;
+    }
+
+    /* 行程表：SP では1行ずつカード状に縦積み */
+    .mtg-table thead {
+        display: none;
+    }
+
+    .mtg-table,
+    .mtg-table tbody,
+    .mtg-table tr,
+    .mtg-table tbody td,
+    .mtg-table tbody th {
+        display: block;
+        width: 100%;
+    }
+
+    .mtg-table tr + tr {
+        border-top: 2px solid var(--navy);
+    }
+
+    .mtg-table tbody td,
+    .mtg-table tbody th {
+        padding: 0 12px;
+        border-top: 0;
+    }
+
+    .mtg-table__time {
+        padding-top: 12px !important;
+        font-size: 19px;
+    }
+
+    .mtg-table__act {
+        padding-top: 2px !important;
+    }
+
+    .mtg-table__note {
+        margin-top: 8px;
+        padding: 8px 12px 12px !important;
+        border-top: 2px dotted rgb(64 154 214 / 0.45) !important;
     }
 }

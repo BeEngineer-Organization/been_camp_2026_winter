@@ -28,7 +28,7 @@ assets/
 staff/                  # スタッフ専用ページ（パスワード認証）
 ├── schedule.html       # 詳細スケジュール（データは schedule-data.js）
 ├── items.html          # スタッフ持ち物チェック
-├── mtg-day1〜3.html    # 始礼・終礼
+├── mtg-day1〜3.html    # スタッフミーティング（行程表）
 ├── staff-layout.js     # スタッフページ共通のヘッダー・メニュー・フッター（メニュー項目はここで編集）
 ├── staff.css           # スタッフページにしかない部品のスタイル
 ├── staff.js            # スタッフページにしかない動き（MTGの開閉・ログアウト）

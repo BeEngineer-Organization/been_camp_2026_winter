@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ============================================
-   MTG ページ：始礼・終礼の開閉
+   MTG ページ：各スタッフミーティングの開閉
    .mtg-header（button）を押すと .mtg-content を開閉する。
-   メニューの「始礼 / 終礼」リンクや URL の #shirei / #shurei で開いた状態にする。
+   メニューのページ内リンクや URL の #mtg1 などで開いた状態にする。
    ============================================ */
 function initMtgAccordion() {
   const sections = Array.from(document.querySelectorAll('[data-mtg-section]'));
