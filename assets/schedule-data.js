@@ -112,7 +112,7 @@ window.SCHEDULE_DAYS = [
         note: '教室でカレーを食べます！',
       },
       {
-        time: '13:00～17:00',
+        time: '13:00～18:00',
         location: '研修室1～4',
         activity: '授業',
         note: 'CHAPTER 2 グループ開発②<br>グループで相談しながら<br>オリジナル機能を実装していく！',
