@@ -857,7 +857,15 @@ button {
 
 .site-menu__day.is-locked {
     border-style: dashed;
-    color: #7a8fa3;
+    border-color: #7a8fa3;
+    background: #f2f6fa;
+    color: #4d6378;
+    cursor: not-allowed;
+}
+
+.site-menu__day.is-locked::after {
+    content: "準備中";
+    font-size: 12px;
 }
 
 /* =========================================================
@@ -2685,6 +2693,7 @@ body.teacher-modal-open {
 .blog-day.is-locked {
     --face: #f2f6fa;
     --shade: #7a8fa3;
+    translate: none;
     cursor: not-allowed;
 }
 

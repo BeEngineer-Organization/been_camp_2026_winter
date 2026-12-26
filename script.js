@@ -643,11 +643,13 @@ function initBlogButtonGate() {
   const buttons = document.querySelectorAll('a[data-available-from]');
   if (buttons.length === 0) return;
 
+  const paused = document.querySelector('#blog[data-blog-enabled="false"]');
   const now = new Date();
   buttons.forEach((btn) => {
     const availableFrom = new Date(btn.getAttribute('data-available-from'));
-    if (isNaN(availableFrom.getTime()) || now >= availableFrom) return;
+    if (!paused && (isNaN(availableFrom.getTime()) || now >= availableFrom)) return;
 
+    btn.removeAttribute('href');
     btn.classList.add('is-locked');
     btn.setAttribute('aria-disabled', 'true');
     const state = btn.querySelector('[data-blog-state]');
