@@ -1177,7 +1177,7 @@ button {
 }
 
 /* =========================================================
-   お知らせ・LINE
+   お知らせ
    ========================================================= */
 .news-layout {
     display: grid;
@@ -1186,20 +1186,25 @@ button {
     color: var(--navy);
 }
 
+.news-board {
+    align-self: center;
+}
+
 .news-board,
-.line-card {
+.news-photo {
     padding: 0 32px;
 }
 
 /* 2カラムの区切り：薄いグレーの縦線 */
-.line-card {
+.news-photo {
+    display: grid;
+    place-items: center;
     border-left: 2px solid #dde3ea;
 }
 
-.news-board__intro {
-    margin-bottom: 16px;
-    font-size: 15px;
-    font-weight: 700;
+.news-photo img {
+    width: min(100%, 280px);
+    height: auto;
 }
 
 .news-list {
@@ -1287,58 +1292,6 @@ button {
 
 .news-empty {
     font-size: 15px;
-}
-
-.line-card__body {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.line-card__qr {
-    flex: 0 0 auto;
-    width: 128px;
-    height: 128px;
-}
-
-.line-card__qr--placeholder {
-    display: grid;
-    place-items: center;
-    border: 3px dashed var(--sky);
-    background: var(--ice);
-    color: var(--chapter);
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.line-card__text {
-    display: grid;
-    gap: 6px;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.line-card__label {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-}
-
-.line-card__name {
-    margin-top: -6px;
-    font-size: 16px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-.line-card__link a {
-    color: var(--blue);
-    font-weight: 700;
-    word-break: break-all;
-    text-underline-offset: 3px;
 }
 
 /* =========================================================
@@ -1450,9 +1403,18 @@ button {
 /* 左右の雲：右は小さめにし、縦の中心を左の雲にそろえる
    （雲の縦横比 左 724/2172・右 379/795 から高さを出し、差の半分だけ右を下げる） */
 .camp-report-photo {
+    display: block;
     max-width: 840px;
     margin: 0 auto;
     padding: clamp(12px, 2vw, 20px);
+    text-align: center;
+    text-decoration: none;
+}
+
+.camp-report-photo .btn {
+    margin: 20px 0 8px;
+    padding-inline: clamp(12px, 4vw, 32px);
+    white-space: normal;
 }
 
 #guide {
@@ -3333,7 +3295,7 @@ body.teacher-modal-open {
     }
 
     /* 縦に並ぶときは区切りを横線にする */
-    .line-card {
+    .news-photo {
         margin: 28px 32px 0;
         padding: 28px 0 0;
         border-top: 2px solid #dde3ea;
@@ -3715,7 +3677,7 @@ body.teacher-modal-open {
         padding-left: 20px;
     }
 
-    .line-card {
+    .news-photo {
         margin-right: 20px;
         margin-left: 20px;
     }
@@ -3729,29 +3691,6 @@ body.teacher-modal-open {
     }
 
     /* 左に QR、右の余白にアカウント名などのテキスト */
-    .line-card__body {
-        align-items: center;
-        gap: 14px;
-    }
-
-    .line-card__qr {
-        width: 104px;
-        height: 104px;
-    }
-
-    .line-card__text {
-        flex: 1 1 0;
-        min-width: 0;
-        gap: 4px;
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-    .line-card__name {
-        margin-top: -4px;
-        font-size: 15px;
-    }
-
     .overview__list {
         grid-template-columns: 1fr;
         gap: 64px;

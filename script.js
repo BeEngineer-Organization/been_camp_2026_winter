@@ -637,17 +637,19 @@ function resetChecklist() {
 
 /* ============================================
    ブログボタンの公開日ゲート
-   data-available-from で指定した日時より前はリンクを無効化し「準備中」を表示する
+   公開済みの日程のみ、data-available-from の日時以降にリンクを有効にする
    ============================================ */
 function initBlogButtonGate() {
   const buttons = document.querySelectorAll('a[data-available-from]');
   if (buttons.length === 0) return;
 
   const paused = document.querySelector('#blog[data-blog-enabled="false"]');
+  // 公開済みの最終日。メニュー、記事一覧、記事間のリンクで共通。
+  const publishedThrough = '2026-12-26';
   const now = new Date();
   buttons.forEach((btn) => {
-    const availableFrom = new Date(btn.getAttribute('data-available-from'));
-    if (!paused && (isNaN(availableFrom.getTime()) || now >= availableFrom)) return;
+    const start = btn.getAttribute('data-available-from');
+    if (!paused && start.slice(0, 10) <= publishedThrough && now >= new Date(start)) return;
 
     btn.removeAttribute('href');
     btn.classList.add('is-locked');

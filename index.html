@@ -77,7 +77,7 @@
                     </p>
                     <p class="fv__lead">合宿の様子やスケジュール、持ち物など、<br>合宿に参加するための情報をまとめています。</p>
                     <div class="fv__cta">
-                        <a href="#guide" class="btn btn--primary">合宿の様子を見る</a>
+                        <a href="#news" class="btn btn--primary">合宿ブログのご案内</a>
                         <a href="#items" class="btn btn--sub">持ち物チェック</a>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
         </section>
 
         <!-- ============================================================
-            お知らせ・LINE
+            お知らせ
             ・お知らせカードの中身は assets/news.js の NEWS_ITEMS 配列で管理します。
             ============================================================ -->
         <section class="section" id="news" aria-labelledby="news-title">
@@ -94,28 +94,14 @@
                     <p class="section-head__en">NEWS</p>
                     <h2 class="section-title" id="news-title">お知らせ</h2>
                 </div>
-                <!-- お知らせと LINE を1枚の白い枠にまとめ、縦線で2カラムに分ける -->
                 <div class="news-layout pixel-card">
                     <div class="news-board">
-                        <p class="news-board__intro">合宿に関する大切なお知らせをこちらに掲載します。</p>
                         <div class="news-list" id="news-list" data-news-list></div>
                     </div>
 
-                    <div class="line-card">
-                        <h3 class="card-heading">合宿連絡用のLINEアカウント</h3>
-                        <!-- 冬合宿用 LINE（QR は LINE 公式の画像 URL をそのまま表示） -->
-                        <div class="line-card__body">
-                            <img src="https://qr-official.line.me/gs/M_596jotay_GW.png?oat_content=qr" alt="LINEアカウント「BeEngineer_合宿_2026_冬」の友だち追加QRコード" class="line-card__qr" width="160" height="160" loading="lazy">
-                            <div class="line-card__text">
-                                <p class="line-card__label">アカウント名</p>
-                                <p class="line-card__name">BeEngineer_<wbr>合宿_<wbr>2026_<wbr>冬</p>
-                                <p class="line-card__link">
-                                    <a href="https://lin.ee/RV2nqWf" target="_blank" rel="noopener noreferrer">https://lin.ee/RV2nqWf</a>
-                                </p>
-                                <p>合宿関連のご連絡はこちらから送らせていただきます。</p>
-                            </div>
-                        </div>
-                    </div>
+                    <a class="news-photo" href="blog/day1.html" aria-label="冬合宿1日目のブログを読む">
+                        <img src="group-development-start.jpg" alt="グループ開発が始まったときの合宿の様子" width="4032" height="3024" loading="lazy">
+                    </a>
                 </div>
             </div>
         </section>
@@ -158,17 +144,18 @@
         <!-- ============================================================
              合宿の様子
              ============================================================ -->
-        <section class="section" id="guide" aria-labelledby="guide-title">
+        <section class="section" id="guide" aria-labelledby="guide-title" hidden>
             <img src="assets/img/cloud-left.svg" alt="" class="deco deco--cloud-left" width="2172" height="724" loading="lazy">
             <img src="assets/img/cloud-right.svg" alt="" class="deco deco--cloud-right" width="795" height="379" loading="lazy">
             <div class="container">
                 <div class="section-head">
                     <p class="section-head__en">CAMP REPORT</p>
-                    <h2 class="section-title" id="guide-title">グループ開発開始！</h2>
+                    <h2 class="section-title" id="guide-title">ブログ公開！</h2>
                 </div>
-                <figure class="camp-report-photo pixel-card">
+                <a class="camp-report-photo pixel-card" href="blog/day1.html" data-available-from="2026-12-26T00:00:00">
                     <img src="group-development-start.jpg" alt="グループ開発が始まったときの合宿の様子" width="4032" height="3024" loading="lazy">
-                </figure>
+                    <span class="btn btn--primary" data-blog-state>1日目のブログを読む</span>
+                </a>
                 <!-- 集合案内は一時非表示 -->
                 <div class="guide pixel-card" hidden>
                     <div class="guide__text">
@@ -541,9 +528,9 @@
 
         <!-- ============================================================
              合宿ブログ
-             ・data-blog-enabled を true にすると、本文とメニューで公開日時を迎えた日のボタンが有効になります。
+             ・公開する日程は script.js の publishedThrough で指定。全日停止する場合は data-blog-enabled を false に変更。
              ============================================================ -->
-        <section class="section" id="blog" aria-labelledby="blog-title" data-blog-enabled="false">
+        <section class="section" id="blog" aria-labelledby="blog-title" data-blog-enabled="true">
             <div class="container">
                 <div class="section-head">
                     <p class="section-head__en">CAMP BLOG</p>
@@ -551,7 +538,7 @@
                     <img src="assets/img/kids-play.svg" alt="" class="head-deco head-deco--left head-deco--kids" width="1312" height="1199" loading="lazy">
                     <img src="assets/img/cloud-left.svg" alt="" class="head-deco head-deco--right head-deco--cloud" width="2172" height="724" loading="lazy">
                 </div>
-                <p class="section-lead">合宿の様子はこちらから公開予定です。<br class="br-sp">各日の記事は当日以降に順次公開します。</p>
+                <p class="section-lead">1日目のブログを公開しました！<br class="br-sp">2日目以降の記事も順次公開します。</p>
 
                 <ul class="blog-days">
                     <li><a href="blog/day1.html" class="blog-day pixel-card" data-available-from="2026-12-26T00:00:00">
