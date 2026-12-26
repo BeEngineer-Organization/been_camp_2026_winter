@@ -20,7 +20,7 @@
   const NAV_ITEMS = [
     { id: 'news', label: 'お知らせ' },
     { id: 'overview', label: '開催概要' },
-    { id: 'guide', label: '集合案内' },
+    { id: 'guide', label: '合宿の様子' },
     { id: 'program', label: '学習プログラム' },
     { id: 'schedule', label: 'スケジュール' },
     { id: 'teachers', label: '引率講師' },

@@ -1449,6 +1449,12 @@ button {
    ========================================================= */
 /* 左右の雲：右は小さめにし、縦の中心を左の雲にそろえる
    （雲の縦横比 左 724/2172・右 379/795 から高さを出し、差の半分だけ右を下げる） */
+.camp-report-photo {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: clamp(12px, 2vw, 20px);
+}
+
 #guide {
     --cloud-l: clamp(220px, 26vw, 380px);
     --cloud-r: clamp(120px, 13vw, 190px);
