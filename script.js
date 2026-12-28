@@ -645,7 +645,7 @@ function initBlogButtonGate() {
 
   const paused = document.querySelector('#blog[data-blog-enabled="false"]');
   // 公開済みの最終日。メニュー、記事一覧、記事間のリンクで共通。
-  const publishedThrough = '2026-12-27';
+  const publishedThrough = '2026-12-28';
   const now = new Date();
   buttons.forEach((btn) => {
     const start = btn.getAttribute('data-available-from');
